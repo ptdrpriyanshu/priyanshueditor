@@ -1,0 +1,29 @@
+[
+  {
+    "id": "rev-1",
+    "clientName": "Rohan Sharma",
+    "role": "Content Creator (@rohan_vlogs)",
+    "projectType": "Cinematic Sunset Velocity Reel",
+    "rating": 5,
+    "quote": "Priyanshu bhai ki editing aur beat sync next level hai! Meri reel par 3x zyada views aaye aur color grading ekdum cinematic thi.",
+    "createdAt": "2026-12-03T12:48:47.851Z"
+  },
+  {
+    "id": "rev-2",
+    "clientName": "Vikram Patel",
+    "role": "Showroom Owner, Patel Jewellers",
+    "projectType": "Grand Jewelry Showroom Inauguration",
+    "rating": 5,
+    "quote": "Humare showroom opening ki reel itni premium bani ki local market me sab log pooch rahe the kisne edit ki hai. Fast delivery & great work!",
+    "createdAt": "2026-12-03T12:48:47.851Z"
+  },
+  {
+    "id": "rev-3",
+    "clientName": "Ananya Verma",
+    "role": "Lifestyle & Travel Influencer",
+    "projectType": "Village Life & Desi Aesthetic Reel",
+    "rating": 5,
+    "quote": "Best editor for 9:16 Instagram reels! Sound design aur transitions bilkul smooth the. Definitely working together on more projects.",
+    "createdAt": "2026-12-03T12:48:47.851Z"
+  }
+]
