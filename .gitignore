@@ -1,11 +1,7 @@
-node_modules
-# Environment secrets
+node_modules/
+dist/
 .env
 .env.*
 !.env.example
-
-# Dependencies
-node_modules/
-
-# Build files
-dist/
+.DS_Store
+public/videos/
