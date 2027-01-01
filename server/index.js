@@ -1,3 +1,4 @@
+
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -23,7 +24,7 @@ const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:3000';
 // Connect Database
 connectDB();
 
-// CORS configuration supporting HttpOnly cookies
+// CORS configuration
 const allowedOrigins = [
   CLIENT_URL,
   'http://localhost:3000',
@@ -38,7 +39,7 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        callback(null, true); // Allow configured domains
+        callback(null, true);
       }
     },
     credentials: true,
@@ -51,7 +52,20 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
 
-// Health Check
+// Backend root route
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Priyanshu Editor API is running',
+  });
+});
+
+// Render health check
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ success: true });
+});
+
+// API health check
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
@@ -70,16 +84,6 @@ app.use('/api/projects', publicRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/reviews', reviewRoutes);
 
-// In production, serve Vite static build if deployed together
-if (process.env.NODE_ENV === 'production') {
-  const distPath = path.resolve(__dirname, '../dist');
-  app.use(express.static(distPath));
-
-  app.get('/{*splat}', (req, res) => {
-    res.sendFile(path.resolve(distPath, 'index.html'));
-  });
-}
-
 // Global 404 handler for API routes
 app.use('/api', (req, res) => {
   res.status(404).json({
@@ -88,7 +92,7 @@ app.use('/api', (req, res) => {
   });
 });
 
-// Error handling middleware (no stack traces leaked)
+// Error handling middleware
 app.use((err, req, res, next) => {
   console.error('[Server Error]', err.message);
   res.status(err.status || 500).json({
