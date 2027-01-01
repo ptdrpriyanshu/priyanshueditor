@@ -1,5 +1,20 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "https://priyanshueditor.onrender.com/api/$1"
+    },
+    {
+      "source": "/videos/(.*)",
+      "destination": "https://priyanshueditor.onrender.com/videos/$1"
+    },
+    {
+      "source": "/images/(.*)",
+      "destination": "https://priyanshueditor.onrender.com/images/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
